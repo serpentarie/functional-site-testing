@@ -30,7 +30,6 @@ public class DedicatedServersPage extends BasePage {
         try { click(moscowTab); } catch (Exception e) { }
     }
 
-    // Методы для Intel и NVMe
     public void selectIntel() {
         click(intelRadioBtn);
     }
@@ -39,7 +38,6 @@ public class DedicatedServersPage extends BasePage {
         click(nvmeRadioBtn);
     }
 
-    // Метод для ползунков
     public void setFilters() {
         setRangeSlider(cpuSlider, "8");
         setRangeSlider(diskSlider, "624");
