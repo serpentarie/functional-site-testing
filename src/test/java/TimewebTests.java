@@ -16,7 +16,7 @@ public class TimewebTests extends BaseTest {
         Assert.assertTrue(domainsPage.isDomainBusy(), "Статус 'Домен занят' не появился!");
         domainsPage.clickWhois();
 
-        Assert.assertTrue(domainsPage.isWhoisAdmin("ITMO University"), "Администратор домена не совпадает с ожидаемым (ITMO University)!");
+        Assert.assertTrue(domainsPage.isWhoisAdmin("ITMO University"), "Администратор домена не совпадает с ожидаемым!");
     }
 
     @Test

@@ -13,6 +13,8 @@ public class OrderServerPage extends BasePage {
     private final String registrationModalTitle = "//div[contains(@class, 'title') and text()='Регистрация']";
     private final String submitRegistrationBtn = "//button[@data-selenium='modal-registration-submit']";
 
+    private final String totalPriceText = "//div[contains(@class, 'or__line-desc') and contains(text(), '₽')]";
+
     public OrderServerPage(WebDriver driver) {
         super(driver);
     }
@@ -32,8 +34,6 @@ public class OrderServerPage extends BasePage {
     public void selectFastNetwork() {
         click(fastNetwork);
     }
-
-    private final String totalPriceText = "//div[contains(@class, 'or__line-desc') and contains(text(), '₽')]";
 
     public boolean isTotalPriceCorrect() {
         return isElementVisible(totalPriceText);
