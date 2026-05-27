@@ -84,13 +84,13 @@ public class TimewebTests extends BaseTest {
 
         Assert.assertTrue(serversPage.isPageLoaded(), "Страница выделенных серверов не загрузилась");
 
-        serversPage.selectMoscowDataCenter();
+        serversPage.selectDataCenter("Москва");
 
-        serversPage.selectIntel();
-        serversPage.selectNVMe();
+        serversPage.selectCpuIntel();
+        serversPage.selectDiskNvme();
         serversPage.setFilters();
 
-        serversPage.selectThreeMonthsPeriod();
+        serversPage.selectPaymentPeriod("3month");
 
         Assert.assertTrue(serversPage.isTargetServerCorrectlyDisplayed(), "После фильтрации не найдено ни одного сервера");
 
@@ -99,7 +99,6 @@ public class TimewebTests extends BaseTest {
 
         orderPage.selectDebian();
         orderPage.selectISPManager();
-        orderPage.selectFastNetwork();
 
         Assert.assertTrue(orderPage.isTotalPriceCorrect(), "Итоговая цена не отображается");
 

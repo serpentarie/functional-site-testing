@@ -1,9 +1,16 @@
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class MainPage extends BasePage {
 
-    private final String domainsMenuBtn = "//a[@data-selenium='header-menu-btn-Tlds']";
-    private final String dedicatedServersMenuBtn = "//a[.//div[contains(text(), 'Выделенные серверы')]]";
+    private final String domainsMenuBtn = "//a[@data-analytics='menu-btn-Tlds']";
+    private final String dedicatedServersMenuBtn = "//a[@data-analytics='menu-btn-dedicated-server']";
+    private final String cookieAcceptBtn = "//button[contains(., 'Согласен')]";
 
     public MainPage(WebDriver driver) {
         super(driver);
@@ -11,7 +18,14 @@ public class MainPage extends BasePage {
 
     public MainPage open() {
         driver.get("https://timeweb.com/ru/");
+        closeCookiesIfPresent();
         return this;
+    }
+
+    private void closeCookiesIfPresent() {
+        WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(3));
+        WebElement btn = shortWait.until(ExpectedConditions.elementToBeClickable(By.xpath(cookieAcceptBtn)));
+        btn.click();
     }
 
     public DomainsPage goToDomains() {

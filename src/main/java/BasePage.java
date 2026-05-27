@@ -17,11 +17,13 @@ public class BasePage {
 
     protected void click(String xpath) {
         WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(xpath)));
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", element);
+
         try {
             wait.until(ExpectedConditions.elementToBeClickable(element)).click();
         } catch (Exception e) {
-            JavascriptExecutor js = (JavascriptExecutor) driver;
-            js.executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", element);
             try {
                 js.executeScript("arguments[0].click();", element);
             } catch (Exception jsEx) {
