@@ -26,6 +26,7 @@ public class DedicatedServersPage extends BasePage {
     private final String firstServerOrderBtn = "(//div[contains(@class, 'tw-dedic-servers-item')])[1]//button[contains(@data-selenium, 'btn-order') or contains(@class, 'OrderButton')]";
     private final String durationTabTpl = "//div[@data-selenium='page-dedicated-server-servers-ready-tabs-duration_%s']";
     private final String faqQuestion = "//div[contains(@class,'question')]";
+    private final String radioActive = "[contains(@class,'active')]";
 
     private static final String CPU_VALUE = "8";
     private static final String DISK_VALUE = "624";
@@ -85,7 +86,7 @@ public class DedicatedServersPage extends BasePage {
 
         click(radioXpath);
         wait.until(ExpectedConditions.presenceOfElementLocated(
-                By.xpath(radioXpath + "[contains(@class,'active')]")));
+                By.xpath(radioXpath + radioActive)));
     }
 
     private void withCardRefresh(Runnable action) {
