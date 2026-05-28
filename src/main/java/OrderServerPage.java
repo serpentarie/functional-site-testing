@@ -31,7 +31,7 @@ public class OrderServerPage extends BasePage {
         return isElementVisible(pageHeader);
     }
 
-    public void selectDebian() {
+    public void selectOS() {
         selectRadioByLabel("Debian 11");
     }
 

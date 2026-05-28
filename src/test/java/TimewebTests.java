@@ -97,7 +97,7 @@ public class TimewebTests extends BaseTest {
         OrderServerPage orderPage = serversPage.clickOrderTargetServer();
         Assert.assertTrue(orderPage.isPageLoaded(), "Страница 'Заказать сервер' не открылась");
 
-        orderPage.selectDebian();
+        orderPage.selectOS();
         orderPage.selectISPManager();
 
         Assert.assertTrue(orderPage.isTotalPriceCorrect(), "Итоговая цена не отображается");
