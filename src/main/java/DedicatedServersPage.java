@@ -25,6 +25,7 @@ public class DedicatedServersPage extends BasePage {
     private final String firstServerCard = "(//div[contains(@class, 'tw-dedic-servers-item')])[1]";
     private final String firstServerOrderBtn = "(//div[contains(@class, 'tw-dedic-servers-item')])[1]//button[contains(@data-selenium, 'btn-order') or contains(@class, 'OrderButton')]";
     private final String durationTabTpl = "//div[@data-selenium='page-dedicated-server-servers-ready-tabs-duration_%s']";
+    private final String faqQuestion = "//div[contains(@class,'question')]";
 
     private static final String CPU_VALUE = "8";
     private static final String DISK_VALUE = "624";
@@ -76,8 +77,7 @@ public class DedicatedServersPage extends BasePage {
 
     private void selectRadioOption(String accordionTitle, String optionText) {
         String radioXpath    = String.format(radioItemByTextTpl, optionText);
-        String questionXpath = String.format(faqItemByQuestionTpl, accordionTitle)
-                + "//div[contains(@class,'question')]";
+        String questionXpath = String.format(faqItemByQuestionTpl, accordionTitle) + faqQuestion;
 
         if (!isElementVisible(radioXpath)) {
             click(questionXpath);
