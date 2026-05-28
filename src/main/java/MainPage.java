@@ -3,7 +3,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 
 public class MainPage extends BasePage {
@@ -23,9 +22,12 @@ public class MainPage extends BasePage {
     }
 
     private void closeCookiesIfPresent() {
-        WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(3));
-        WebElement btn = shortWait.until(ExpectedConditions.elementToBeClickable(By.xpath(cookieAcceptBtn)));
-        btn.click();
+        try {
+            WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(3));
+            WebElement btn = shortWait.until(ExpectedConditions.elementToBeClickable(By.xpath(cookieAcceptBtn)));
+            btn.click();
+        } catch (Exception ignored) {
+        }
     }
 
     public DomainsPage goToDomains() {

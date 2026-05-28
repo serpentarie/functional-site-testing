@@ -25,13 +25,11 @@ public class TimewebTests extends BaseTest {
         DomainsPage domainsPage = mainPage.goToDomains();
 
         Assert.assertTrue(domainsPage.isPageLoaded(), "Страница доменов не загрузилась");
-
         domainsPage.openFilters();
         Assert.assertTrue(domainsPage.isFilterHeaderDisplayed(), "Заголовок 'Выберите нужные доменные зоны' не найден");
 
         domainsPage.expandPopularZonesAndSelectCom();
         domainsPage.expandLifestyleZonesAndSelectArt();
-
         domainsPage.applyFilters();
 
         domainsPage.searchDomain("niceartnice");
@@ -53,7 +51,6 @@ public class TimewebTests extends BaseTest {
         DomainsPage domainsPage = mainPage.goToDomains();
 
         Assert.assertTrue(domainsPage.isPageLoaded(), "Страница доменов не загрузилась");
-
         domainsPage.searchDomain("n");
 
         Assert.assertTrue(domainsPage.isErrorMessageDisplayed(), "Ошибка валидации домена не отобразилась");
@@ -78,32 +75,54 @@ public class TimewebTests extends BaseTest {
     }
 
     @Test
-    public void testDedicatedServerRentFlow() {
+    public void testDedicatedServerRentFlowFull() {
         MainPage mainPage = new MainPage(getDriver()).open();
         DedicatedServersPage serversPage = mainPage.goToDedicatedServers();
 
         Assert.assertTrue(serversPage.isPageLoaded(), "Страница выделенных серверов не загрузилась");
 
         serversPage.selectDataCenter("Москва");
-
-        serversPage.selectCpuIntel();
-        serversPage.selectDiskNvme();
+        serversPage.selectCpuBrand("Intel");
+        serversPage.selectDiskType("NVMe");
         serversPage.setFilters();
-
         serversPage.selectPaymentPeriod("3month");
 
         Assert.assertTrue(serversPage.isTargetServerCorrectlyDisplayed(), "После фильтрации не найдено ни одного сервера");
 
         OrderServerPage orderPage = serversPage.clickOrderTargetServer();
-        Assert.assertTrue(orderPage.isPageLoaded(), "Страница 'Заказать сервер' не открылась");
+        Assert.assertTrue(orderPage.isPageLoaded(), "Страница заказа не открылась");
 
-        orderPage.selectOS();
-        orderPage.selectISPManager();
+        orderPage.selectOS("Debian 11");
+        orderPage.selectSoftware("ISPmanager 6 Lite");
 
         Assert.assertTrue(orderPage.isTotalPriceCorrect(), "Итоговая цена не отображается");
-
         orderPage.clickFinalOrder();
-
         Assert.assertTrue(orderPage.isRegistrationModalDisplayed(), "Модальное окно 'Регистрация' не появилось");
+    }
+
+    @Test
+    public void testDedicatedServerRentOnlyLocation() {
+        MainPage mainPage = new MainPage(getDriver()).open();
+        DedicatedServersPage serversPage = mainPage.goToDedicatedServers();
+
+        Assert.assertTrue(serversPage.isPageLoaded(), "Страница выделенных серверов не загрузилась");
+        serversPage.selectDataCenter("Москва");
+        Assert.assertTrue(serversPage.isTargetServerCorrectlyDisplayed(), "Серверы не отображаются");
+
+        OrderServerPage orderPage = serversPage.clickOrderTargetServer();
+        Assert.assertTrue(orderPage.isPageLoaded(), "Страница заказа не открылась");
+    }
+
+    @Test
+    public void testDedicatedServerRentOnlyPaymentPeriod() {
+        MainPage mainPage = new MainPage(getDriver()).open();
+        DedicatedServersPage serversPage = mainPage.goToDedicatedServers();
+
+        Assert.assertTrue(serversPage.isPageLoaded(), "Страница выделенных серверов не загрузилась");
+        serversPage.selectPaymentPeriod("3month");
+        Assert.assertTrue(serversPage.isTargetServerCorrectlyDisplayed(), "Серверы не отображаются");
+
+        OrderServerPage orderPage = serversPage.clickOrderTargetServer();
+        Assert.assertTrue(orderPage.isPageLoaded(), "Страница заказа не открылась");
     }
 }
