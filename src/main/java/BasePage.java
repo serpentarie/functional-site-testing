@@ -32,6 +32,7 @@ public class BasePage {
         }
     }
 
+    
     protected void type(String xpath, String text) {
         WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
         element.clear();
