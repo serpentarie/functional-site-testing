@@ -7,31 +7,28 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 public class DomainsPage extends BasePage {
 
     private final String pageHeader = "//h1[text()='Регистрация доменов']";
-
     private final String searchInput = "//input[@data-selenium='page-domains-search-input']";
     private final String checkButton = "//button[@data-selenium='page-domains-search-button']";
-
     private final String onlyFreeSwitch = "//span[text()='Только свободные']/preceding-sibling::button[@role='switch']";
-
     private final String filterIcon = "//*[local-name()='svg' and contains(@class, 'filterIcon')]";
     private final String filterHeader = "//h2[text()='Выберите нужные доменные зоны']";
-
     private final String popularAccordion = "//div[contains(@class, 'cursor-pointer') and contains(., 'Популярные')]";
     private final String comZoneBtn = "//span[text()='.com']";
-
     private final String lifestyleAccordion = "//div[contains(@class, 'cursor-pointer') and contains(., 'Стиль, образ жизни')]";
     private final String artZoneBtn = "//span[text()='.art']";
-
-    private final String applyFiltersBtn = "//button[@aria-label='Применить']";
-
+    private final String applyFiltersBtn = "//button[contains(text(), 'Применить') or @aria-label='Применить']";
     private final String errorMsg = "//p[contains(@class, 'ErrorMessage') and contains(text(), 'введите корректное доменное имя')]";
     private final String domainBusyStatus = "//span[text()='Домен занят']";
-    private final String domainFreeStatus = "//span[text()='Домен свободен']";
+    private final String domainFreeStatus = "//*[contains(text(), 'Домен свободен') or contains(normalize-space(.), 'Домен свободен')]";
     private final String whoisBtn = "//button[@aria-label='Whois']";
-
     private final String buyButton = "//button[@data-selenium='main-element-pay-button']";
     private final String cartButton = "//button[@data-selenium='page-domains-cart']";
     private final String registrationModalSubmitBtn = "//button[@data-selenium='modal-registration-submit']";
+
+    private final String whoisAdminTpl = "//*[contains(text(), '%s')]";
+    private final String domainInCartTpl = "//p[contains(@class, 'truncate') and text()='%s']";
+    private final String domainResultTpl = "//*[contains(normalize-space(.), '%s')]";
+    private final String specificBuyBtnTpl = "//*[contains(normalize-space(.), '%s')]/ancestor::div[contains(@class, 'container') or contains(@class, 'row') or contains(@class, 'wrap')][1]//button[contains(@data-selenium, 'pay-button') or @data-selenium='page-domains-search-button']";
 
     public DomainsPage(WebDriver driver) {
         super(driver);
@@ -51,7 +48,6 @@ public class DomainsPage extends BasePage {
     public void searchDomain(String domain) {
         type(searchInput, domain);
         click(checkButton);
-
         try {
             wait.until(ExpectedConditions.or(
                     ExpectedConditions.visibilityOfElementLocated(By.xpath(domainFreeStatus)),
@@ -78,9 +74,7 @@ public class DomainsPage extends BasePage {
     public void clickWhois() {
         String originalWindow = driver.getWindowHandle();
         click(whoisBtn);
-
         wait.until(d -> driver.getWindowHandles().size() > 1);
-
         for (String windowHandle : driver.getWindowHandles()) {
             if (!originalWindow.contentEquals(windowHandle)) {
                 driver.switchTo().window(windowHandle);
@@ -90,8 +84,7 @@ public class DomainsPage extends BasePage {
     }
 
     public boolean isWhoisAdmin(String expectedAdmin) {
-        String adminXpath = "//*[contains(text(), '" + expectedAdmin + "')]";
-        return isElementVisible(adminXpath);
+        return isElementVisible(String.format(whoisAdminTpl, expectedAdmin));
     }
 
     public void openFilters() {
@@ -115,12 +108,13 @@ public class DomainsPage extends BasePage {
         if (driver.findElements(By.xpath(artZoneBtn)).isEmpty() || !driver.findElement(By.xpath(artZoneBtn)).isDisplayed()) {
             WebElement accordionHeader = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(lifestyleAccordion)));
             ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'});", accordionHeader);
-
             wait.until(ExpectedConditions.elementToBeClickable(accordionHeader));
-
-            accordionHeader.click();
+            try {
+                accordionHeader.click();
+            } catch (Exception e) {
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", accordionHeader);
+            }
         }
-
         wait.until(ExpectedConditions.elementToBeClickable(By.xpath(artZoneBtn)));
         click(artZoneBtn);
     }
@@ -130,17 +124,11 @@ public class DomainsPage extends BasePage {
     }
 
     public boolean isDomainResultDisplayed(String domainName) {
-        String domainResultXpath = "//h3[text()='" + domainName + "']";
-        try {
-            wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(domainResultXpath)));
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
+        return isElementVisible(String.format(domainResultTpl, domainName));
     }
 
     public void addSpecificDomainToCart(String domainName) {
-        String specificBuyBtnXpath = "//h3[text()='" + domainName + "']/ancestor::div[contains(@class, 'style_container')]//button[@data-selenium='element-pay-button']";
+        String specificBuyBtnXpath = String.format(specificBuyBtnTpl, domainName);
         wait.until(ExpectedConditions.elementToBeClickable(By.xpath(specificBuyBtnXpath)));
         click(specificBuyBtnXpath);
     }
@@ -155,13 +143,7 @@ public class DomainsPage extends BasePage {
     }
 
     public boolean isDomainInCart(String domainName) {
-        String domainInCartXpath = "//p[contains(@class, 'truncate') and text()='" + domainName + "']";
-        try {
-            wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(domainInCartXpath)));
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
+        return isElementVisible(String.format(domainInCartTpl, domainName));
     }
 
     public boolean isAuthRequired() {

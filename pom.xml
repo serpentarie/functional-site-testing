@@ -23,7 +23,7 @@
         <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
-            <version>7.7.0</version> <!-- Укажите актуальную версию -->
+            <version>7.7.0</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

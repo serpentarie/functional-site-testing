@@ -4,6 +4,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 
 public class BasePage {
@@ -17,11 +18,12 @@ public class BasePage {
 
     protected void click(String xpath) {
         WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(xpath)));
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", element);
+
         try {
             wait.until(ExpectedConditions.elementToBeClickable(element)).click();
         } catch (Exception e) {
-            JavascriptExecutor js = (JavascriptExecutor) driver;
-            js.executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", element);
             try {
                 js.executeScript("arguments[0].click();", element);
             } catch (Exception jsEx) {
@@ -30,6 +32,7 @@ public class BasePage {
         }
     }
 
+    
     protected void type(String xpath, String text) {
         WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
         element.clear();
@@ -40,7 +43,7 @@ public class BasePage {
         WebElement slider = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(xpath)));
         JavascriptExecutor js = (JavascriptExecutor) driver;
         js.executeScript(
-                "arguments[0].value = arguments[1];" +
+                  "arguments[0].value = arguments[1];" +
                         "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));" +
                         "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
                 slider, value
@@ -49,11 +52,27 @@ public class BasePage {
 
     protected boolean isElementVisible(String xpath) {
         try {
-            WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(5));
-            shortWait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
+            new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
             return true;
         } catch (Exception e) {
             return false;
         }
+    }
+
+    protected void safeClick(WebElement element) {
+        try {
+            element.click();
+        }
+        catch (Exception e) {
+            ((JavascriptExecutor)driver)
+                    .executeScript("arguments[0].click();", element);
+        }
+    }
+
+    protected void clickAndWaitForPopup(String triggerXpath, String popupXpath) {
+        if (!driver.findElements(By.xpath(popupXpath)).isEmpty()) return;
+        click(triggerXpath);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(popupXpath)));
     }
 }
